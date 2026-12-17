@@ -16,6 +16,9 @@ parser = argparse.ArgumentParser()
 
 parser.add_argument('--devices', type=str, default='0', help='gpu device ids')
 parser.add_argument('--print_num', type=int, default='1', help='gap of print evaluations')
+parser.add_argument('--alpha', type=float, required=True, help='RVE loss weight')
+parser.add_argument('--beta', type=float, required=True, help='CVC loss weight')
+parser.add_argument('--delta', type=float, required=True, help='CRI loss weight')
 
 args = parser.parse_args()
 
@@ -37,7 +40,7 @@ def main():
     torch.cuda.manual_seed(seed + 3)
     torch.backends.cudnn.deterministic = True
 
-    model = CIBUR()
+    model = CIBUR(alpha=args.alpha, beta=args.beta, delta=args.delta)
     optimizer = torch.optim.Adam(
         itertools.chain(model.encoder_z1.parameters(),
                         model.encoder_z2.parameters(),

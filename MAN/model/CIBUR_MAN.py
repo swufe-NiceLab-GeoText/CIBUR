@@ -143,7 +143,11 @@ class Decoder(nn.Module):
 
 class CIBUR():
 
-    def __init__(self):
+    def __init__(self, alpha, beta, delta):
+
+        self.alpha = alpha
+        self.beta = beta
+        self.delta = delta
 
         beta_start_value = 1e-3
         beta_end_value = 1
@@ -277,7 +281,7 @@ class CIBUR():
             pre2 = F.mse_loss(mo2p, z_1)
             cri_loss = 0.0001 * pre1 + pre2
 
-            loss = cvc_loss * 0.06 + reconstruction_loss * 0.1 + cri_loss * 0.3
+            loss = self.alpha * reconstruction_loss + self.beta * cvc_loss + self.delta * cri_loss
 
             optimizer.zero_grad()
             loss.backward()

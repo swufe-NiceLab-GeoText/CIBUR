@@ -6,6 +6,9 @@ from models.modules import *
 
 class CIBUR():
     def __init__(self, args):
+        self.alpha = args.alpha
+        self.beta = args.beta
+        self.delta = args.delta
         self.beta_scheduler = ExponentialScheduler(start_value=args.beta_start_value, end_value=args.beta_end_value,
                                                    n_iterations=args.beta_n_iterations,
                                                    start_iteration=args.beta_start_iteration)
@@ -151,7 +154,7 @@ class CIBUR():
             pre6 = F.mse_loss(mo3, z_2)
             cri_loss = pre1 + pre2 + pre3 + pre4 + pre5 + pre6
 
-            loss = rve_loss + cvc_loss + cri_loss
+            loss = self.alpha * rve_loss + self.beta * cvc_loss + self.delta * cri_loss
 
             latent_fusion = torch.cat([z_1, z_2, z_3], dim=1).cpu().detach().numpy()
 
